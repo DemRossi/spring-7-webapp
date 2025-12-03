@@ -19,6 +19,9 @@ public class Publisher {
     private String state;
     private String zip;
 
+    @OneToMany(mappedBy = "publisher")
+    private Set<Book> books = new HashSet<>();
+
     @Override
     public boolean equals( Object o ) {
         if ( o == null || getClass() != o.getClass() ) {

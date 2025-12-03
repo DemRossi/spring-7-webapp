@@ -20,6 +20,9 @@ public class Book {
     @JoinTable(name = "book_author", joinColumns = @JoinColumn(name = "book_id"), inverseJoinColumns = @JoinColumn(name = "author_id"))
     private Set<Author> author = new HashSet<>();
 
+    @ManyToOne
+    private Publisher publisher;
+
     @Override
     public String toString() {
         return "{\"Book\":{"
