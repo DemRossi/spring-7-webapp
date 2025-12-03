@@ -3,6 +3,7 @@ package guru.springframework.spring7webapp.domain;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Data
@@ -17,7 +18,7 @@ public class Book {
 
     @ManyToMany
     @JoinTable(name = "book_author", joinColumns = @JoinColumn(name = "book_id"), inverseJoinColumns = @JoinColumn(name = "author_id"))
-    private Set<Author> author;
+    private Set<Author> author = new HashSet<>();
 
     @Override
     public String toString() {
