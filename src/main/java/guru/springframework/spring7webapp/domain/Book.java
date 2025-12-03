@@ -18,7 +18,7 @@ public class Book {
 
     @ManyToMany
     @JoinTable(name = "book_author", joinColumns = @JoinColumn(name = "book_id"), inverseJoinColumns = @JoinColumn(name = "author_id"))
-    private Set<Author> author = new HashSet<>();
+    private Set<Author> authors = new HashSet<>();
 
     @ManyToOne
     private Publisher publisher;
@@ -29,7 +29,7 @@ public class Book {
                 + "        \"id\":\"" + id + "\""
                 + ",         \"title\":\"" + title + "\""
                 + ",         \"isbn\":\"" + isbn + "\""
-                + ",         \"author\":" + author
+                + ",         \"author\":" + authors
                 + "}}";
     }
 

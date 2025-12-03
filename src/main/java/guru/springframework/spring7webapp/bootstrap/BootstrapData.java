@@ -26,30 +26,44 @@ public class BootstrapData implements CommandLineRunner {
 
         Book ddd = new Book();
         ddd.setTitle( "Domain Driven Design" );
-        ddd.setIsbn( "978-0321125215" );
+        ddd.setIsbn( "123456" );
+
+        Author ericSaved = authorRepository.save( eric );
+        Book dddSaved = bookRepository.save( ddd );
+
+        Author rod = new Author();
+        rod.setFirstName( "Rod" );
+        rod.setLastName( "Johnson" );
+
+        Book noEJB = new Book();
+        noEJB.setTitle( "J2EE Development without EJB" );
+        noEJB.setIsbn( "54757585" );
+
+        Author rodSaved = authorRepository.save( rod );
+        Book noEJBSaved = bookRepository.save( noEJB );
+
+        ericSaved.getBooks().add( dddSaved );
+        rodSaved.getBooks().add( noEJBSaved );
+        dddSaved.getAuthors().add( ericSaved );
+        noEJBSaved.getAuthors().add( rodSaved );
 
         Publisher publisher = new Publisher();
-        publisher.setPublisherName("Pearson Benelux BV");
-        publisher.setAddress("Kabelweg 37");
-        publisher.setCity("Amsterdam");
-        publisher.setState("North Holland");
-        publisher.setZip( "1014" );
-
-        Author ericSaved = authorRepository.save(eric);
-        Book savedBook = bookRepository.save(ddd);
+        publisher.setPublisherName( "My Publisher" );
+        publisher.setAddress( "123 Main" );
         Publisher savedPublisher = publisherRepository.save( publisher );
 
-        savedBook.setPublisher( savedPublisher );
-        savedPublisher.getBooks().add( savedBook );
+        dddSaved.setPublisher( savedPublisher );
+        noEJBSaved.setPublisher( savedPublisher );
 
-        ericSaved.getBooks().add(savedBook);
+        authorRepository.save( ericSaved );
+        authorRepository.save( rodSaved );
+        bookRepository.save( dddSaved );
+        bookRepository.save( noEJBSaved );
 
-        authorRepository.save(ericSaved);
-        bookRepository.save(savedBook);
+        System.out.println( "In Bootstrap" );
+        System.out.println( "Author Count: " + authorRepository.count() );
+        System.out.println( "Book Count: " + bookRepository.count() );
 
-        System.out.println("In bootstrap");
-        System.out.println("Author count: " + authorRepository.count());
-        System.out.println("Books count: " + bookRepository.count());
-        System.out.println("Publisher count: " + publisherRepository.count());
+        System.out.println( "Publisher Count: " + publisherRepository.count() );
     }
 }
